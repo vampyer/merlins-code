@@ -1,6 +1,6 @@
 # Merlin's Code
 
-By IceyByte Software. A coding app for Windows with its own AI that runs on your PC. It writes and edits code, runs commands, and makes games. You can also talk to it.
+By IceyByte Software. A coding app for Windows with its own AI that runs on your PC. It writes and edits code, runs commands, and makes games. You can also talk to it (experimental).
 
 > **Early test version.** It has only been used on one PC so far. Expect rough edges.
 
@@ -8,7 +8,7 @@ By IceyByte Software. A coding app for Windows with its own AI that runs on your
 
 ## Start
 
-1. Download `MerlinsCode-1.0.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.1.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in the **Downloads** tab. Everything else there is optional.
@@ -27,6 +27,7 @@ By IceyByte Software. A coding app for Windows with its own AI that runs on your
 | Part | Download | With the parts it needs |
 | --- | --- | --- |
 | Dictation (English) | 0.5 GB | |
+| Natural voices for talk mode (Windows voices need no download) | 0.4 GB | |
 | Programming tools: Node.js, Python, Git, C++ | 0.3 GB | |
 | Blender | 0.4 GB | |
 | Godot | 0.1 GB | |
@@ -39,6 +40,12 @@ By IceyByte Software. A coding app for Windows with its own AI that runs on your
 | 3D models from pictures (needs Pictures and Blender) | 8.5 GB | 32.1 GB |
 
 Shared parts are only downloaded once. Keep some extra disk space free, because some parts are unpacked after the download.
+
+## Talk mode (experimental)
+
+Press **Talk** or F8 and speak. The app does the work and answers out loud. It needs the Dictation download.
+
+This feature is new and has not been tested with a real microphone yet, so it may mishear you or react to its own voice. Headphones help. Before it runs a command it asks, unless you chose "Don't ask".
 
 ## Needs
 
