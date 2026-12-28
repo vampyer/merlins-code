@@ -21,11 +21,11 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 
 > **Use an SSD.** A fast SSD is strongly recommended for the AI model. The engine reads from it while the AI works. A hard drive should work too, but at a much slower pace (not tested).
 
-> **Big downloads.** The app itself is only 7.5 MB, but it needs an AI model of **13 or 19 GB** to work. Everything together is about 88 GB. The app shows the size and asks before each download, and you can pause and resume.
+> **Big downloads.** The app itself is only 7.5 MB, but it needs an AI model of **13 or 19 GB** to work. Everything together is about 88 GB. The app shows the size and asks before each download, and you can pause and resume. Press Download on several, and they are downloaded one after another.
 
 ## Start
 
-1. Download `MerlinsCode-1.2.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.2.1.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in the **Downloads** tab. Everything else there is optional.
@@ -91,6 +91,26 @@ This feature is new and has only been tried with one headset so far, so it may m
 - 16 GB of RAM. The AI uses most of it while it is loaded. A graphics card makes it faster.
 - A fast SSD for the AI model is strongly recommended
 - An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, voices and 3D models from pictures
+
+## What's new
+
+**1.2.1**
+- Stacks: programs such as TypeScript, PHP and Docker can be installed without an open project. Frameworks such as React and Django ask you to open a project folder first. Before, these buttons were just gray.
+- Downloads: press Download on several parts, and they are downloaded one after another. A failed one no longer stops the rest.
+
+**1.2.0**
+- The AI can see pictures. The + button adds pictures, text files and folders to the chat.
+- Send more messages while the AI is still working.
+- Opens and answers faster, and long chats stay fast (see Speed).
+- Choose in Settings which AI loads when the app opens, or turn that off.
+- New microphone and mouth buttons.
+- Talk mode repeats itself less, and speech is written down more accurately.
+- Blender and ComfyUI work in every kind of project.
+
+**1.1.0**
+- Talk mode (experimental): speak hands-free and hear the answer. Optional natural voices.
+- Past chats are kept.
+- The AI model gives RAM back when other programs need it.
 
 ## Good to know
 
