@@ -16,17 +16,20 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 - **Make game art and sound:** pictures, sound effects, music, voices and 3D models, with ComfyUI and Blender as extra downloads.
 - **Make short videos:** clips of up to 10 seconds from a description or a picture, for example for a game intro.
 - **Work with your engine:** web games, Godot and Unity projects.
+- **Use your Ollama models (optional, new):** if you have Ollama, its models show up in the model list next to the app's own.
+- **Put an AI into your own programs (new):** the app can add its model server to your project, so your program has its own AI on the PC.
+- **Explore models (new):** find and download more AI models inside the app.
 - **Go back:** it saves checkpoints of your project, so you can undo what the AI did.
 
 > **Early test version.** It has only been used on one PC so far. Expect rough edges.
 
 > **Use an SSD.** A fast SSD is strongly recommended for the AI model. The engine reads from it while the AI works. A hard drive should work too, but at a much slower pace (not tested).
 
-> **Big downloads.** The app itself is only 7.5 MB, but it needs an AI model of **13 or 19 GB** to work. Everything together is about 107 GB. The app shows the size and asks before each download, and you can pause and resume. Press Download on several, and they are downloaded one after another.
+> **Big downloads.** The app itself is only about 10 MB, but it needs an AI model of **13 or 19 GB** to work. Everything together is about 107 GB. The app shows the size and asks before each download, and you can pause and resume. Press Download on several, and they are downloaded one after another.
 
 ## Start
 
-1. Download `MerlinsCode-1.3.3.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.4.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in **Settings** under **Downloads**. Everything else there is optional.
@@ -85,6 +88,45 @@ It writes about 6 to 10 tokens (pieces of words) per second. The first look at a
 
 **Videos:** a small 2 second draft takes about 1 minute, 5 seconds in 1280 x 704 about 3 minutes, and 10 seconds about 8 minutes. In our first tests 5 seconds took 16 minutes. FastWan, an add-on for the Wan 2.2 5B video AI, made it faster: it draws in 3 steps instead of 20. It is part of the Videos download. A video that starts from your own picture can't use it, so 5 seconds take about 15 minutes. These times are from a PC with an RTX 5060 Laptop card (8 GB).
 
+## Explore models
+
+**Settings**, **Explore models** has two separate lists:
+
+- **For the app's own engine (GGUF):** search Hugging Face. You see downloads, licence, size, and roughly whether a file fits your PC. Models the engine can't run are left out, and the 4-bit file with a good balance is on top.
+- **For Ollama:** see the next section.
+
+Anyone can upload models to these sites, so check who made a model and its licence first.
+
+## Ollama models (optional)
+
+The app has its own engine and does not need Ollama. But if you already use [Ollama](https://ollama.com), you can pick its models too:
+
+1. Start Ollama.
+2. In Merlin's Code, click the model name at the bottom left. Ollama models have "(Ollama)" behind their name.
+3. Choose one and a conversation length of 16384 or more, then press Load model.
+
+- Only models that can use tools work, because the agent needs them. The window names the ones that can't.
+- Ollama's cloud models are left out, so everything stays on your PC.
+- These models run in Ollama's engine, so the numbers under Speed are not about them.
+- To get a new one, open **Settings**, **Explore models**, **For Ollama**. A button opens the search on ollama.com. Enter the name you found there, and the app shows the size and asks before Ollama downloads it.
+- This is new. It was tested with Ollama 0.40.26 and two small models (qwen3:4b and llama3.2:3b). Very small models make more mistakes as an agent. Please report problems.
+
+## An AI inside your own programs
+
+Merlin's Code comes with **Merlin's Model Server**. It only runs an AI model, on the same custom engine, so other programs can use it. There are two versions in `Tools\modelserver`:
+
+- `ModelServer.exe` has a window: choose a model, load it and copy the address.
+- `ModelServer-cli.exe` is for the command line and for building into your programs. It is one small file (2.5 MB).
+
+Ask the AI for a program with its own AI, or press **Add to project** in **Settings** under **Stacks**. This puts the command line version into the folder `ai` of your project, with instructions and ready-made files for Python and Node.js, so your program can ask its AI with one line of code.
+
+- Programs use it like an OpenAI-style server, at `http://localhost:8770/v1`. No key is needed, and only programs on the same PC can reach it.
+- It uses the graphics card, RAM and processor. A model that doesn't fit into memory is refused, unless you allow the SSD, which is much slower.
+- It runs Llama and Qwen models as .gguf files, also 4-bit ones.
+- **Your program doesn't have to include a model.** The first time someone uses its AI, a window looks at the memory of that PC and suggests a model that fits. They can download it, choose a smaller, bigger or uncensored one, search for another, or use a file they already have. Models can be several GB.
+- You can also deliver a model with your program: put it into `ai\models`. Check its licence first.
+- Most PCs don't have enough memory for the AI of Merlin's Code and a second one at the same time.
+
 ## Talk mode (experimental)
 
 Press the mouth button next to the message box, or F8, and speak. The app does the work and answers out loud. It needs the Dictation download.
@@ -99,6 +141,13 @@ This feature is new and has only been tried with one headset so far, so it may m
 - An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, videos, voices and 3D models from pictures
 
 ## What's new
+
+**1.4.0**
+- Ollama models: if Ollama is running, its models show up in the model list. The app's own engine stays the default, and you don't need Ollama. See "Ollama models" above.
+- Long chats, long files, pictures and stopping are built to work with them too.
+- Ollama can be installed under Settings, Stacks.
+- Explore models, in Settings: find more models for the app's own engine on Hugging Face, and get models for Ollama by name. The two are listed separately.
+- Merlin's Model Server is included, with a window and for the command line. The AI can build it into your programs, so they have their own AI. See "An AI inside your own programs" above. On the first start, people choose a model that fits their PC.
 
 **1.3.3**
 - The first time you open the app, and once after each update, a window shows where to find Downloads, Stacks and Updates, with a button for each.
