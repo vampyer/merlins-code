@@ -14,6 +14,7 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 - **Talk and dictation:** the microphone button writes down what you say. The mouth button lets you talk hands-free and hear the answer (experimental). It knows words such as Godot, Unity, Blender and ComfyUI.
 - **Keep adding:** send more messages while the AI is still working.
 - **Make game art and sound:** pictures, sound effects, music, voices and 3D models, with ComfyUI and Blender as extra downloads.
+- **Make short videos:** clips of up to 10 seconds from a description or a picture, for example for a game intro.
 - **Work with your engine:** web games, Godot and Unity projects.
 - **Go back:** it saves checkpoints of your project, so you can undo what the AI did.
 
@@ -21,11 +22,11 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 
 > **Use an SSD.** A fast SSD is strongly recommended for the AI model. The engine reads from it while the AI works. A hard drive should work too, but at a much slower pace (not tested).
 
-> **Big downloads.** The app itself is only 7.5 MB, but it needs an AI model of **13 or 19 GB** to work. Everything together is about 88 GB. The app shows the size and asks before each download, and you can pause and resume. Press Download on several, and they are downloaded one after another.
+> **Big downloads.** The app itself is only 7.5 MB, but it needs an AI model of **13 or 19 GB** to work. Everything together is about 107 GB. The app shows the size and asks before each download, and you can pause and resume. Press Download on several, and they are downloaded one after another.
 
 ## Start
 
-1. Download `MerlinsCode-1.2.1.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.3.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in the **Downloads** tab. Everything else there is optional.
@@ -55,6 +56,7 @@ When the app opens, it loads the AI you used last and gets it ready. The first t
 | Pictures | 21.1 GB | 23.2 GB |
 | Quick pictures, for drafts | 7.4 GB | 9.4 GB |
 | Sound effects | 3.5 GB | 5.5 GB |
+| Videos | 18.8 GB | 20.9 GB |
 | Music | 10.0 GB | 12.1 GB |
 | Voices (English) | 2.1 GB | 4.2 GB |
 | 3D models from pictures (needs Pictures and Blender) | 8.5 GB | 32.1 GB |
@@ -79,6 +81,8 @@ Measured on one gaming laptop (Ryzen 7 8745HX, RTX 5060 Laptop with 8 GB, 16 GB 
 
 It writes about 6 to 10 tokens (pieces of words) per second. The first look at a picture takes up to a minute.
 
+**Videos:** a small 2 second draft takes about 1 minute, 5 seconds in 1280 x 704 about 3 minutes, and 10 seconds about 8 minutes. In our first tests 5 seconds took 16 minutes. FastWan, an add-on for the Wan 2.2 5B video AI, made it faster: it draws in 3 steps instead of 20. It is part of the Videos download. A video that starts from your own picture can't use it, so 5 seconds take about 15 minutes. These times are from a PC with an RTX 5060 Laptop card (8 GB).
+
 ## Talk mode (experimental)
 
 Press the mouth button next to the message box, or F8, and speak. The app does the work and answers out loud. It needs the Dictation download.
@@ -90,9 +94,20 @@ This feature is new and has only been tried with one headset so far, so it may m
 - 64-bit Windows with Microsoft Edge, and a processor with AVX2
 - 16 GB of RAM. The AI uses most of it while it is loaded. A graphics card makes it faster.
 - A fast SSD for the AI model is strongly recommended
-- An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, voices and 3D models from pictures
+- An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, videos, voices and 3D models from pictures
 
 ## What's new
+
+**1.3.0**
+- Videos: ask the AI for a short clip, for example "make a 10 second intro of a dragon flying over a castle". Up to 10 seconds in 1280 x 704, or a quick small draft first. It is an extra download (18.8 GB) and runs on your own PC, like everything else.
+- Above 5 seconds the app makes two clips and joins them by itself. The second one continues where the first one ends, and they fade into each other.
+- A video can start from one of your own pictures. That takes about five times as long.
+- The app checks each new video for hard flashing and tells the AI, so it can warn you.
+- The AI saves the clip in `assets/videos` and can put it into a web game, with a key to skip it.
+- The Assets tab shows videos and plays them.
+- Godot can only play .ogv videos. In a Godot project the app converts each new clip by itself, and in the Assets tab you can convert any mp4. This uses Godot 4.5 or newer and needs no other download.
+- If the memory fills up while something is made, the app now says so.
+- Good to know: videos have no sound, and the AI can't draw readable text, so put titles and logos over them. It sometimes adds things you didn't ask for. The chat AI pauses while a video is made, because both need the graphics card.
 
 **1.2.1**
 - Stacks: programs such as TypeScript, PHP and Docker can be installed without an open project. Frameworks such as React and Django ask you to open a project folder first. Before, these buttons were just gray.
