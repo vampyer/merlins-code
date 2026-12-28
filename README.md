@@ -1,21 +1,40 @@
 # Merlin's Code
 
-By IceyByte Software. A coding app for Windows with its own AI that runs on your PC. It writes and edits code, runs commands, and makes games. You can also talk to it (experimental).
+By IceyByte Software. A game and app code maker for Windows with its own AI. Tell it what you want, and it writes and edits the code, runs it, and helps you make games and apps. You can also talk to it (experimental).
+
+**It's all local.** The AI runs on your own PC, not in the cloud. You need the internet to download the parts and updates, not to use the AI.
+
+**It has its own custom engine.** The coding AI runs on an engine made for this app. It shares the work between your graphics card, processor, RAM and SSD, so a big model can run on a normal gaming PC.
+
+## What it can do
+
+- **Write code and make games and apps:** say what you want, and it writes the code, runs it and fixes mistakes. It asks before it changes files or runs commands, unless you turn that off.
+- **See pictures:** add a photo, a drawing or a screenshot, and the AI looks at it. It can also check pictures in your project.
+- **Add things to the chat:** the + button adds pictures, text files and whole folders.
+- **Talk and dictation:** the microphone button writes down what you say. The mouth button lets you talk hands-free and hear the answer (experimental). It knows words such as Godot, Unity, Blender and ComfyUI.
+- **Keep adding:** send more messages while the AI is still working.
+- **Make game art and sound:** pictures, sound effects, music, voices and 3D models, with ComfyUI and Blender as extra downloads.
+- **Work with your engine:** web games, Godot and Unity projects.
+- **Go back:** it saves checkpoints of your project, so you can undo what the AI did.
 
 > **Early test version.** It has only been used on one PC so far. Expect rough edges.
+
+> **Use an SSD.** A fast SSD is strongly recommended for the AI model. The engine reads from it while the AI works. A hard drive should work too, but at a much slower pace (not tested).
 
 > **Big downloads.** The app itself is only 7.5 MB, but it needs an AI model of **13 or 19 GB** to work. Everything together is about 88 GB. The app shows the size and asks before each download, and you can pause and resume.
 
 ## Start
 
-1. Download `MerlinsCode-1.1.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.2.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in the **Downloads** tab. Everything else there is optional.
 
+When the app opens, it loads the AI you used last and gets it ready. The first time takes about a minute, later it is faster. In **Settings** you can choose another AI or turn this off.
+
 ## Download sizes
 
-**You need one of these AI models:**
+**You need one of these AI models.** The add-on for seeing pictures (0.6 GB) comes along with it:
 
 | AI model | Download |
 | --- | --- |
@@ -26,6 +45,7 @@ By IceyByte Software. A coding app for Windows with its own AI that runs on your
 
 | Part | Download | With the parts it needs |
 | --- | --- | --- |
+| Seeing pictures: add-on for the main Qwen AI, both sizes | 0.6 GB | |
 | Dictation (English) | 0.5 GB | |
 | Natural voices for talk mode (Windows voices need no download) | 0.4 GB | |
 | Programming tools: Node.js, Python, Git, C++ | 0.3 GB | |
@@ -41,16 +61,35 @@ By IceyByte Software. A coding app for Windows with its own AI that runs on your
 
 Shared parts are only downloaded once. Keep some extra disk space free, because some parts are unpacked after the download.
 
+## Speed
+
+Measured on one gaming laptop (Ryzen 7 8745HX, RTX 5060 Laptop with 8 GB, 16 GB of RAM, SSD) with the bigger AI model. Your PC may be faster or slower.
+
+| | Before 1.2.0 | 1.2.0 |
+| --- | --- | --- |
+| AI ready after opening, the first time | 73 seconds | 73 seconds |
+| AI ready after opening, later | 73 seconds | 12 to 25 seconds |
+| First words after your first message | 15 seconds | about 2 seconds |
+
+**How it opens faster:** the app now saves what the AI has read, its instructions and your chat, and puts it back the next time. For an unchanged chat that takes about 2 seconds instead of about 64 seconds of reading. If you chatted more since then, it only reads the new part.
+
+**Long chats stay fast:** the AI works with the newest part of a chat and short notes about the rest, so it can forget small details from earlier. You still see the whole chat.
+
+**Memory:** the app itself uses about 23 MB. The bigger AI model uses about 11 GB of RAM and most of an 8 GB graphics card while it is loaded, the same as before. The saved reading takes up to about 600 MB on the disk.
+
+It writes about 6 to 10 tokens (pieces of words) per second. The first look at a picture takes up to a minute.
+
 ## Talk mode (experimental)
 
-Press **Talk** or F8 and speak. The app does the work and answers out loud. It needs the Dictation download.
+Press the mouth button next to the message box, or F8, and speak. The app does the work and answers out loud. It needs the Dictation download.
 
-This feature is new and has not been tested with a real microphone yet, so it may mishear you or react to its own voice. Headphones help. Before it runs a command it asks, unless you chose "Don't ask".
+This feature is new and has only been tried with one headset so far, so it may mishear you or react to its own voice. Headphones help. Before it runs a command it asks, unless you chose "Don't ask".
 
 ## Needs
 
 - 64-bit Windows with Microsoft Edge, and a processor with AVX2
-- 16 GB of RAM and a fast SSD for the AI model. A graphics card makes it faster.
+- 16 GB of RAM. The AI uses most of it while it is loaded. A graphics card makes it faster.
+- A fast SSD for the AI model is strongly recommended
 - An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, voices and 3D models from pictures
 
 ## Good to know
@@ -58,4 +97,5 @@ This feature is new and has not been tested with a real microphone yet, so it ma
 - The parts come from their makers. Each has its own licence, shown before the download.
 - The AI models are uncensored and make mistakes. Check their work.
 - Your projects, chats and settings stay on your PC.
+- To open faster, the app saves what the AI has read, including text from your chats, encrypted in `data\memory`. Deleting a chat does not remove it from there. You can delete that folder at any time.
 - Unity and Aseprite are not included. The app works without them.
