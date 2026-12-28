@@ -26,7 +26,7 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 
 ## Start
 
-1. Download `MerlinsCode-1.3.2.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.3.3.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in **Settings** under **Downloads**. Everything else there is optional.
@@ -99,6 +99,9 @@ This feature is new and has only been tried with one headset so far, so it may m
 - An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, videos, voices and 3D models from pictures
 
 ## What's new
+
+**1.3.3**
+- The first time you open the app, and once after each update, a window shows where to find Downloads, Stacks and Updates, with a button for each.
 
 **1.3.2** (there was no 1.3.1)
 - Fixed: the AI could not finish big programs. Every answer stopped after 6,000 tokens, the file it was writing was lost, and "continue" began again from zero. This looked as if the chat was full, but it was not.
