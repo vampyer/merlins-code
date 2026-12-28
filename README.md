@@ -26,10 +26,10 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 
 ## Start
 
-1. Download `MerlinsCode-1.3.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.3.2.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
-4. Get an AI model in the **Downloads** tab. Everything else there is optional.
+4. Get an AI model in **Settings** under **Downloads**. Everything else there is optional.
 
 When the app opens, it loads the AI you used last and gets it ready. The first time takes about a minute, later it is faster. In **Settings** you can choose another AI or turn this off.
 
@@ -77,6 +77,8 @@ Measured on one gaming laptop (Ryzen 7 8745HX, RTX 5060 Laptop with 8 GB, 16 GB 
 
 **Long chats stay fast:** the AI works with the newest part of a chat and short notes about the rest, so it can forget small details from earlier. You still see the whole chat.
 
+**Long programs:** one answer can be up to about 13,000 tokens at the conversation length of 32768, and about half of that at 16384. A file that is longer than that is written in several parts, without you having to do anything. A program of 500 lines takes roughly 10 minutes to write.
+
 **Memory:** the app itself uses about 23 MB. The bigger AI model uses about 11 GB of RAM and most of an 8 GB graphics card while it is loaded, the same as before. The saved reading takes up to about 600 MB on the disk.
 
 It writes about 6 to 10 tokens (pieces of words) per second. The first look at a picture takes up to a minute.
@@ -97,6 +99,17 @@ This feature is new and has only been tried with one headset so far, so it may m
 - An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, videos, voices and 3D models from pictures
 
 ## What's new
+
+**1.3.2** (there was no 1.3.1)
+- Fixed: the AI could not finish big programs. Every answer stopped after 6,000 tokens, the file it was writing was lost, and "continue" began again from zero. This looked as if the chat was full, but it was not.
+- Answers can now be about twice as long when the conversation length is 32768.
+- If a file is still too long for one answer, the part that is written is saved, and the AI adds the rest by itself. It has a new tool for adding text to the end of a file.
+- If a step can't be read or is too long, the AI does it again in smaller steps instead of stopping.
+- Long chats are summed up earlier, so there is room for a long answer. You don't need to start a new chat. In our test a summary took about 2 minutes, plus about 2 minutes until the AI had read the shorter chat.
+- Fixed: a chat with a lot of code could end with "The conversation is longer than the context size". The app now counts better, and if it still happens, it sums up and tries again by itself.
+- The notes the AI keeps about older messages hold more: more of your first and newest requests, and which files it wrote or changed.
+- Downloads and Stacks are now in Settings, next to the general settings. While something is downloading, the Settings button shows how far it is.
+- Chats that got stuck this way are cleaned up when you open them. You can go on in the same chat.
 
 **1.3.0**
 - Videos: ask the AI for a short clip, for example "make a 10 second intro of a dragon flying over a castle". Up to 10 seconds in 1280 x 704, or a quick small draft first. It is an extra download (18.8 GB) and runs on your own PC, like everything else.
