@@ -16,9 +16,10 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 - **Make game art and sound:** pictures, sound effects, music, voices and 3D models, with ComfyUI and Blender as extra downloads.
 - **Make short videos:** clips of up to 10 seconds from a description or a picture, for example for a game intro.
 - **Work with your engine:** web games, Godot and Unity projects.
-- **Use your Ollama models (optional, new):** if you have Ollama, its models show up in the model list next to the app's own.
-- **Put an AI into your own programs (new):** the app can add its model server to your project, so your program has its own AI on the PC.
-- **Explore models (new):** find and download more AI models inside the app.
+- **Use your Ollama models (optional):** if you have Ollama, its models show up in the model list next to the app's own.
+- **Put an AI into your own programs:** the app can add its model server to your project, so your program has its own AI on the PC.
+- **Many kinds of AI models (new):** the app's own engine now runs 38 kinds of GGUF models, up from 6. See "Which models it runs" below.
+- **Explore models:** find and download more AI models inside the app.
 - **Go back:** it saves checkpoints of your project, so you can undo what the AI did.
 
 > **Early test version.** It has only been used on one PC so far. Expect rough edges.
@@ -29,7 +30,7 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 
 ## Start
 
-1. Download `MerlinsCode-1.4.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.5.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in **Settings** under **Downloads**. Everything else there is optional.
@@ -97,6 +98,20 @@ It writes about 6 to 10 tokens (pieces of words) per second. The first look at a
 
 Anyone can upload models to these sites, so check who made a model and its licence first.
 
+## Which models it runs
+
+The app's own engine reads GGUF files, in one piece or split over several files:
+
+- **Ordinary models:** Llama, Mistral, Ministral 3, Qwen 2, 2.5, 3, 3.5 and 3.6, Gemma 1 to 3, Phi 3 and 4, Granite, OLMo 2, SmolLM 3, GLM 4, InternLM 2, EXAONE 3 and 4, Command R, Cohere 2, Seed-OSS, ERNIE 4.5, Arcee, StableLM 2, StarCoder 2, Hunyuan, MiniCPM and Nemotron
+- **Expert models** (big models that only use a part of themselves for each word): Qwen 2, 3, 3.5, 3.6 and Qwen 4 (35B-A3B), Mixtral, OLMoE, Granite, ERNIE 4.5, Ling 2, GLM 4.5, dots.llm1, Hunyuan A13B and gpt-oss
+
+Good to know:
+
+- **Coding agent:** it needs a model that uses tools the way Qwen does. Most of the others can only chat, on the Model server page or in your own programs.
+- **How it was tested:** Llama, Qwen 3.6, Qwen 4, Granite 3.1 and gpt-oss 20B were run as real models. The others were only checked with tiny test models, so please report problems.
+- **Speed** of the bigger ones on the gaming laptop under "Speed": gpt-oss 20B writes about 4 to 6 tokens per second, Qwen 4 (2-bit) about 6.
+- **Not yet:** DeepSeek 2 and 3, Gemma 4, and 1-bit and 2-bit "IQ" files. A model that doesn't fit is refused with the reason.
+
 ## Ollama models (optional)
 
 The app has its own engine and does not need Ollama. But if you already use [Ollama](https://ollama.com), you can pick its models too:
@@ -122,7 +137,7 @@ Ask the AI for a program with its own AI, or press **Add to project** in **Setti
 
 - Programs use it like an OpenAI-style server, at `http://localhost:8770/v1`. No key is needed, and only programs on the same PC can reach it.
 - It uses the graphics card, RAM and processor. A model that doesn't fit into memory is refused, unless you allow the SSD, which is much slower.
-- It runs Llama and Qwen models as .gguf files, also 4-bit ones.
+- It runs many kinds of models as .gguf files, also 4-bit ones. See "Which models it runs" above.
 - **Your program doesn't have to include a model.** The first time someone uses its AI, a window looks at the memory of that PC and suggests a model that fits. They can download it, choose a smaller, bigger or uncensored one, search for another, or use a file they already have. Models can be several GB.
 - You can also deliver a model with your program: put it into `ai\models`. Check its licence first.
 - Most PCs don't have enough memory for the AI of Merlin's Code and a second one at the same time.
@@ -141,6 +156,13 @@ This feature is new and has only been tried with one headset so far, so it may m
 - An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, videos, voices and 3D models from pictures
 
 ## What's new
+
+**1.5.0**
+- The app's own engine now runs 38 kinds of AI models, up from 6. New are Gemma, Phi, GLM, Mixtral, Granite, gpt-oss, Qwen 4 (35B-A3B) and many more. See "Which models it runs" above.
+- It also reads more number formats: Q4_0, Q4_1, Q5_0, Q5_1, IQ3_XXS, IQ4_NL, BF16 and MXFP4, and models that are split over several files.
+- gpt-oss thinks first and then answers, and the thoughts are shown separately.
+- The engine reads long texts a little faster with some big models.
+- Fixed: with no file open, the welcome picture covered the preview of what the AI wanted to write.
 
 **1.4.0**
 - Ollama models: if Ollama is running, its models show up in the model list. The app's own engine stays the default, and you don't need Ollama. See "Ollama models" above.
