@@ -20,6 +20,7 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 - **Put an AI into your own programs:** the app can add its model server to your project, so your program has its own AI on the PC.
 - **Many kinds of AI models (new):** the app's own engine now runs 38 kinds of GGUF models, up from 6. See "Which models it runs" below.
 - **Explore models:** find and download more AI models inside the app.
+- **My models (new):** see all AI models on your PC with their size, and remove the ones you no longer need.
 - **Go back:** it saves checkpoints of your project, so you can undo what the AI did.
 
 > **Early test version.** It has only been used on one PC so far. Expect rough edges.
@@ -30,7 +31,7 @@ By IceyByte Software. A game and app code maker for Windows with its own AI. Tel
 
 ## Start
 
-1. Download `MerlinsCode-1.5.0.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
+1. Download `MerlinsCode-1.5.1.zip` from [Releases](https://github.com/vampyer/merlins-code/releases/latest).
 2. Unpack the whole folder to a place you can write to, such as Documents. Not Program Files.
 3. Open `MerlinsCode.exe`. Windows may warn you, because the app is not digitally signed.
 4. Get an AI model in **Settings** under **Downloads**. Everything else there is optional.
@@ -156,6 +157,12 @@ This feature is new and has only been tried with one headset so far, so it may m
 - An NVIDIA card with 8 GB and Windows 11 for making pictures, sounds, music, videos, voices and 3D models from pictures
 
 ## What's new
+
+**1.5.1**
+- My models, in Settings: all AI models on your PC with their size, and a button to remove the ones you no longer need. It asks first, because a removed model is deleted for good. This list also shows models in the folders of LM Studio and Hugging Face. Ollama models are removed in Ollama.
+- Fixed: very big projects got no checkpoints ("This project is too big for checkpoints"). Now the smallest files are saved first, up to 2 GB, which normally includes all the code. The biggest files are left out, and going back does not touch them.
+- Folders that Unity, Unreal, Godot, Rust and Gradle make again by themselves are left out of checkpoints and search.
+- Fixed: saving a game as a zip did not work with files over 2 GB.
 
 **1.5.0**
 - The app's own engine now runs 38 kinds of AI models, up from 6. New are Gemma, Phi, GLM, Mixtral, Granite, gpt-oss, Qwen 4 (35B-A3B) and many more. See "Which models it runs" above.
